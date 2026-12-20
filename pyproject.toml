@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-vad-turn-detection-kit"
+version = "0.1.0"
+description = "Streaming hybrid Voice Activity Detection (VAD), semantic End-of-Utterance (EOU) turn detection, and full-duplex barge-in state machine for real-time Voice AI pipelines."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Krishna Bairagi", email = "krishnabairagi2001@gmail.com" },
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+]
+keywords = [
+    "voice-ai",
+    "vad",
+    "turn-detection",
+    "endpointing",
+    "barge-in",
+    "webrtc",
+    "livekit",
+    "streaming-audio",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+voice-turn-bench = "voice_turn_kit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["voice_turn_kit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
